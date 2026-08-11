@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: subscription-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/subscriptions
+    username: subscriptions
+    password: subscriptions
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        default-requeue-rejected: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+app:
+  rabbit:
+    exchange: subscription.events
+    cache-queue: user-cache.subscription-events
+  billing:
+    cron: "0 0 1 * * *"
+  outbox-delay-ms: 5000
